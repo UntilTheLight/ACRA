@@ -1,0 +1,21 @@
+{
+  "protocol": "ACRA and ACRA-CF, matched full no-external-EA refit; external whitening is identity in all roles; retain temporal weighting, support residual, source and target inference rules. Source nested selection frozen before any outer scoring. Same CPU engine as two verified EA parity replays.",
+  "seeds": [
+    71,
+    172,
+    273
+  ],
+  "public_complete_folds": {
+    "thielen": 30,
+    "cv100": 12
+  },
+  "calibration_trials_per_class": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "files": {
+    "run_acra.py": "3b658448e72da437af7cf6481f495562f510f356c14fd147353675db676ac8e4"
+  }
+}

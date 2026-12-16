@@ -1,0 +1,438 @@
+\documentclass[journal,twoside,web]{ieeecolor}
+\usepackage{generic}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\usepackage{booktabs,array}
+\makeatletter
+\let\NAT@parse\undefined
+% Use the journal running head on page one without the template's sample logo.
+\newcommand{\ACRATitleHead}[2]{%
+  \begin{tabular}{@{}p{\textwidth}@{}}\\[-24pt]
+    \vbox{\hsize\textwidth\scriptsize\textsf{#1}\hfill\textsf{#2}\hbox{}}\\[-19pt]
+    \vbox{\color{subsectioncolor}\hrule height1pt width\textwidth depth0pt}
+  \end{tabular}}
+\let\ACRAOriginalTitleStyle\ps@titlepagestyle
+\renewcommand{\ps@titlepagestyle}{%
+  \ACRAOriginalTitleStyle
+  \def\@oddhead{\ACRATitleHead{\leftmark}{\thepage}}%
+  \def\@evenhead{\ACRATitleHead{\thepage}{\leftmark}}}
+\makeatother
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\usepackage{etoolbox}
+\makeatletter
+% Keep caption color changes inside each of the template's two measurement boxes.
+\newcommand{\ACRACaptionBox}[1]{\hbox{\begingroup #1\endgroup}}
+\newcommand{\ACRAScopeCaptionBox}{%
+  \patchcmd{\@makecaption}{\setbox\@tempboxa\hbox}
+    {\setbox\@tempboxa\ACRACaptionBox}{}
+    {\PackageWarningNoLine{acra}{IEEE caption color patch not applied}}}
+\ACRAScopeCaptionBox
+\ACRAScopeCaptionBox
+\makeatother
+\DeclareRobustCommand{\FigRef}[1]{\hyperref[#1]{Fig.~\ref*{#1}}}
+\DeclareRobustCommand{\TableRef}[1]{\hyperref[#1]{Table~\ref*{#1}}}
+\DeclareRobustCommand{\TablesRef}[2]{\hyperref[#1]{Tables~\ref*{#1}} and~\hyperref[#2]{\ref*{#2}}}
+\markboth{IEEE Transactions on Neural Systems and Rehabilitation Engineering}
+{ACRA: FROM ZERO CALIBRATION TO RAPID PERSONALIZATION}
+\begin{document}
+\title{Anchored Code-Response Adaptation: From Zero Calibration to Rapid Personalization in c-VEP Decoding}
+\author{Author information pending\endgraf}
+\maketitle
+
+\begin{abstract}
+\textit{Objective:} Enable immediate cross-subject code-modulated visual evoked potential (c-VEP) decoding and rapid personalization. \textit{Methods:} Anchored code-response adaptation generates candidate templates from one multichannel event--delay response. Labeled support corrects this response by a prior-regularized closed-form solve. ACRA learns the source prior, and ACRA-CF fits it by ridge regression. Source-estimated temporal weighting and channel-aware matching complete the decoder. Source-nested leave-one-subject-out evaluation covers all 30 Thielen2021 and 12 CastillosCVEP100 participants at zero to three trials per class. Frozen public models are also evaluated on ten sessions of one participant with disjoint calibration and test blocks. \textit{Results:} ACRA reaches 75.50\% and 92.22\% without calibration, and 94.56\% and 99.17\% with three trials per class. On Thielen2021, gains over three-seed HEEGNet with external alignment are 15.89--18.94 percentage points at positive budgets (Holm-adjusted $p < 0.001$). Controlled interventions identify response correction as the main adaptation operation. Local-device accuracy increases from 28.38\% without calibration to 80.09\% with two trials per class, then falls to 72.02\% with three. ACRA-CF reaches 80.67\% with three. A 50-Hz notch raises ACRA's local $k=3$ accuracy to 79.89\%. ACRA stores 386 learned scalars and processes prefiltered queries in 0.77--0.83 ms on an RTX 4090. \textit{Significance:} A shared response connects immediate decoding with few-trial personalization. Local recordings show how calibration performance can change on a different device.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Brain--computer interfaces, code-modulated visual evoked potentials, cross-subject decoding, zero calibration, response adaptation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{V}{isual} brain--computer interfaces (BCIs) should decode accurately before participant-specific calibration and improve as calibration arrives. In code-modulated visual evoked potential (c-VEP) systems, each target follows a known visual sequence. Early high-speed systems established code modulation and correlation-based decoding \cite{bin2011}; subsequent work expanded stimulus designs, response models, and applications \cite{cvepreview}. Known codes predict candidate EEG templates from stimulus responses \cite{thielen2015,thielen2021}, offering a direct adaptation target: the mapping from stimulus events to a new participant's EEG.
+
+Visual contrast and temporal patterns shape evoked responses \cite{xu2023}; optimized encoding reuses symbol responses across large command sets \cite{zhang2026encoding}. Here, codebooks remain fixed while labeled support personalizes the response. Few-trial recalibration is useful for portable assistive interfaces such as wheelchair-mounted robotic arms, where a user may reapply a wireless EEG cap across days and select tasks from a compact visual display.
+
+Cross-subject EEG methods transfer different objects \cite{tlreview}. EEGNet and HEEGNet learn convolutional and hyperbolic representations \cite{eegnet,heegnet}; alignment and covariance methods adjust channel statistics \cite{ea,riemann2022}. SSVEP methods transfer filters and templates through domain generalization \cite{huang2023} or combine inter- and intra-subject information \cite{wong2020}. The transferred object determines the available personalization: changing channel coordinates accommodates spatial differences, whereas response correction can also alter reconstructed temporal structure.
+
+Response reconstruction already provides a strong foundation for this approach. Thielen et al.~developed reconvolution and full-calibration to zero-training c-VEP decoding \cite{thielen2015,thielen2021}; their original zero-training mode fits candidate CCA models to the current unlabeled trial. Nagel and Sp{\"u}ler studied stimulus-to-EEG and EEG-to-code mappings and deep EEG2Code \cite{nagel2018,nagel2019}. PyntBCI includes prior-regularized temporal-response estimation with fixed spatial vectors \cite{pyntbci}. Miao et al.'s TTCA reconstructs linear responses; TTstCCA estimates target spatial filtering and combines source templates \cite{miao2024}. Xiong et al.~transfer SSVEP impulse responses and templates with test-trial adaptation \cite{xiong2026}. Beamformers and covariance estimators offer complementary scoring strategies \cite{beamformer2017,covariance2022,adaptive2022}.
+
+How much of a transferable response should a few target trials change? Source-channel recombination constrains responses to their span; event--delay correction allows additional temporal changes but requires regularization. We personalize a compact multichannel response through a source-anchored correction. Its source estimate generates all candidate templates before calibration; support updates the same mapping for the entire codebook. Target queries only score these templates.
+
+Anchored code-response adaptation (ACRA) builds on response reconstruction and prior-regularized estimation \cite{thielen2015,thielen2021,miao2024,pyntbci,r2d2,alpaca}. Its full multichannel event response supports both zero-calibration inference and support-only correction. Controlled comparisons examine how response freedom, source fitting, and regularization affect calibration gains.
+
+This paper contributes (1) one compact framework for source-only decoding and closed-form support-only personalization, with a learned source prior (ACRA) and a closed-form source prior (ACRA-CF); (2) controlled comparisons of channel constraints, full response correction, and source-prior fitting across calibration and regularization; and (3) complete source-nested LOSO comparisons, deployment measurements, and public-to-local-device evaluation over ten independently recorded sessions of one participant. With the learned prior, zero-calibration public-cohort accuracy reaches 75.50\% and 92.22\%, using 386 learned scalars.
+
+\section{Method}
+
+ACRA and ACRA-CF transfer and personalize a shared stimulus-to-EEG response across zero-calibration and few-trial regimes (\FigRef{fig:architecture}(a)). The fixed codebook supplies event--delay designs $D_c$, while source recordings provide the spectral temporal operator $L$ (\FigRef{fig:architecture}(b)). From source data, ACRA learns the response prior $H_0$, delay precision $P$, and channel weights $w$, whereas ACRA-CF fits $H_0$ by ridge regression with $P=I$ and $w=\mathbf{1}$ (\FigRef{fig:architecture}(c)). With labeled support, a closed-form solve estimates $H_s=H_0+\Delta H_s$. The corrected response regenerates the candidate templates $M_c=LD_cH_s$ for single-query scoring under metric $A_s$ and downstream command selection (\FigRef{fig:architecture}(d)). At zero calibration, $H_s=H_0$ and fitted statistics come from the sources. At positive budgets, target fitting uses only labeled support. Queries enter scoring only.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_acra.pdf}
+\caption{Anchored code-response adaptation (ACRA) for zero-calibration and few-trial c-VEP decoding. \textcolor{subsectioncolor}{(a)} Public cohorts provide offline EEG (30 Thielen2021 and 12 CastillosCVEP100 participants, with one held out per fold). The target supplies $k$ labeled trials per class, with $k=0$ for immediate decoding. \textcolor{subsectioncolor}{(b)} Positive and negative transitions are expanded with 21 causal Gaussian delay bases (0--400~ms, 20-ms spacing, $\sigma=12$~ms), yielding 42 columns in $D_c$. The spectral operator $L$ is estimated from source EEG. \textcolor{subsectioncolor}{(c)} ACRA learns $H_0$, $P$, and $w$, which together account for the 386 learned scalars. ACRA-CF fits $H_0$ by ridge regression with $P=I$ and $w=\mathbf{1}$. Labeled support provides $G_s$ and $B_s$ for the closed-form update $\Delta H_s=(G_s+\lambda P)^{-1}(B_s-G_s H_0)$. \textcolor{subsectioncolor}{(d)} A query is scored against $M_c=LD_cH_s$ under $A_s$, with $H_s=H_0$ at $k=0$. In the external-EA arm, the query is aligned using source statistics at $k=0$ and support statistics otherwise. The decoded class can select a high-level robotic command. Waveforms, matrices, and candidate counts are schematic.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Representation and deployment setting}
+
+Let an EEG trial be \(X\in\mathbb{R}^{T\times C}\), with \(T\) time samples and \(C\) channels. Candidate class \(c\) has a known stimulus design \(D_c\in\mathbb{R}^{T\times R}\). Official codes advance at 60 bits/s; Thielen trials contain two 126-bit periods, while Castillos uses its single provided sequence. Starting from a zero stimulus level, positive and negative bit changes define separate events. Each event is expanded into 21 Gaussian delay bases with centers from 0 to 0.4 s in 0.02-s increments and width 0.012 s; contributions are zero before event onset. Each design column is divided by its root-mean-square over classes and time, floored at 0.05. Thus \(R=42\), independent of class count. Both datasets use the same delay grid.
+
+A response matrix \(H\in\mathbb{R}^{R\times C}\) maps stimulus events to candidate EEG template \(D_cH\) \cite{mtrf,trfpractice}. Rows describe event--delay contributions; columns correspond to channels. Updating a coefficient changes that contribution in every candidate containing the event. Both datasets use this structure with separately fitted values: 336 response coefficients plus $R$ delay-precision and $C$ channel-weight logits give $RC+R+C=386$ stored scalars for $R=42,C=8$. ACRA-CF fits the 336 response coefficients with fixed precision and channel weights. Transforms and templates require additional storage.
+
+The training set contains source participants only. The new participant supplies a labeled support set \(S=\{(X_i,y_i)\}_{i=1}^{n}\), where \(n=kJ\), \(J\) is the class count, and \(k\) is calibration trials per class. At \(k=0\), no target observations fit the decoder; at positive \(k\), fitted target quantities use support only. After the offline preprocessing described below, decoder operations on each query are fixed forward transformations.
+
+\subsection{Alignment and temporal geometry}
+
+Each trial is temporally centered and divided by its scalar channel--time standard deviation. External Euclidean alignment (EA) uses an inverse square root of a regularized covariance reference. At zero calibration, this reference is estimated from training sources. At positive calibration, it is estimated from labeled target support. The support covariance receives a trace-scaled 1\% diagonal regularization. The resulting transform is applied consistently to support and query trials.
+
+In the no-external-EA arms, the external channel transform is the identity for source, support, and query data. ACRA and ACRA-CF recompute their source priors, temporal operators, and residual statistics in those coordinates, and select settings separately using the same five held-source groups.
+
+We also use a fixed, source-estimated temporal operator \(L\). For each source role, same-class trials from two early blocks are aligned in a common source coordinate system. The average one-sided periodogram of their difference divided by \(\sqrt{2}\) supplies a spectral estimate \(\widehat p(f)\). A triangular smoothing window covers \(\pm\)2 Hz. Frequency weights are proportional to
+
+\begin{equation}
+\label{eq:1}
+\ell(f)=\left[0.9\widehat p(f)+0.1\overline p_{1:60}\right]^{-1/2}.
+\end{equation}
+
+Here, $\overline p_{1:60}$ is the mean estimated spectral power over 1--60 Hz. The operator is scaled so that total centered stimulus-design energy equals its unweighted value. Applying the same frequency weights to EEG and candidate designs suppresses high-variance frequency directions while preserving a common response mapping. Pooled-spectrum and repeat-sum controls examine the spectral estimator.
+
+\subsection{Closed-form response adaptation}
+
+Let \(H_0\) denote the source response prior. For positive calibration ($n>0$), define the normalized support sufficient statistics in aligned coordinates:
+
+\begin{equation}
+\label{eq:2}
+\begin{aligned}
+G_s&=\frac{1}{nT}\sum_i (LD_{y_i})^\top LD_{y_i},\\
+B_s&=\frac{1}{nT}\sum_i (LD_{y_i})^\top LX_i,\\
+Q_s&=\frac{1}{nT}\sum_i (LX_i)^\top LX_i.
+\end{aligned}
+\end{equation}
+
+The response estimate minimizes
+
+\begin{equation}
+\label{eq:3}
+\begin{aligned}
+\mathcal F_s(H)={}&\frac{1}{nT}\sum_i\|L(X_i-D_{y_i}H)\|_F^2\\
+&+\lambda\operatorname{tr}[(H-H_0)^\top P(H-H_0)].
+\end{aligned}
+\end{equation}
+
+where \(P\) is positive diagonal. In ACRA, its entries are parameterized by \(P=\operatorname{diag}\{\exp(v-\overline v)\}\), with \(v=2\tanh(p)\) and learned delay logits $p\in\mathbb R^R$. ACRA-CF fixes $P=I$. For $k>0$, the update is
+
+\begin{equation}
+\label{eq:4}
+H_s=H_0+(G_s+\lambda P)^{-1}(B_s-G_sH_0).
+\end{equation}
+
+At zero calibration, \(H_s=H_0\). For the response-update control, the decoder retains \(H_0\) when support is present. Equation~\eqref{eq:4} is an anchored ridge solution: support evidence determines the update, while the prior regularizes weakly identified response directions. Because the data term is averaged, holding \(\lambda\) fixed across support sizes defines a shrinkage convention rather than a fixed-strength prior under a summed likelihood.
+
+This form has two deployment benefits. The solve operates on an \(R\times R\) system, and no target gradient optimization is required. All candidate templates share the same updated response, so the update need not estimate an unrelated parameter set for every class.
+
+\subsection{Channel-aware normalized template scores}
+
+The fitted response residual covariance is available from the same statistics:
+
+\begin{equation}
+\label{eq:5}
+\Sigma_s=Q_s-H_s^\top B_s-B_s^\top H_s+H_s^\top G_sH_s.
+\end{equation}
+
+After symmetrization, we invert a 0.9/0.1 mixture of this covariance and its trace-scaled identity, then normalize the resulting precision \(\Pi_s\) to mean diagonal one. Numerical floors keep the scale positive. ACRA uses \(w=C\operatorname{softmax}(a)\), with learned channel logits $a\in\mathbb R^C$. ACRA-CF uses $w=\mathbf 1$. The residual-metric mixture weight $\mu\in[0,1]$ gives
+
+\begin{equation}
+\label{eq:6}
+\begin{aligned}
+A_s={}&(1-\mu)\operatorname{diag}(w)\\
+&+\mu\operatorname{diag}(\sqrt w)\Pi_s\operatorname{diag}(\sqrt w).
+\end{aligned}
+\end{equation}
+
+At zero calibration, the residual statistics are source-fitted. At positive calibration, they are support-fitted. For temporally centered transformed query \(\widetilde X\) and candidate template \(M_c\), the score is
+
+\begin{equation}
+\label{eq:7}
+s_c(X)=\frac{10\operatorname{tr}(\widetilde X^\top M_c A_s)}
+{\sqrt{\|\widetilde X\|_{A_s}^2\|M_c\|_{A_s}^2}},
+\end{equation}
+where $\|Y\|_{A_s}^2=\operatorname{tr}(Y^\top Y A_s)$. Both $\widetilde X=LX$ and $M_c=LD_cH_s$ are temporally centered before scoring. The constant factor 10 sets the logit scale for source classification learning and leaves the predicted class unchanged.
+
+The predicted class maximizes this correlation. Response adaptation determines candidate waveforms; the channel metric determines their comparison with EEG. Separate interventions evaluate both operations.
+
+\subsection{Source fitting and source-only selection}
+
+For ACRA, initialization uses source blocks 1--3 on Thielen2021 (60 trials/source) or 1--9 on CastillosCVEP100 (36/source). Per-source early-block EA and trial-normalized moments give source-equal $H_{\rm init}=(\bar G+0.1I)^{-1}\bar B$; logits $a,p$ start at zero. Each of 160 updates samples up to four sources without replacement using NumPy \texttt{default\_rng(seed)}. Odd/even updates use support blocks 1/1--3. Fixed episode queries are Thielen block 5 or Castillos blocks 11--15, aligned by that source's support EA. With $r(V)=\|V\|_F^2/|V|$, the full loss is
+\begin{equation}
+\label{eq:source_loss}
+\begin{aligned}
+\mathcal L={}&\operatorname{CE}_{S\cup Q}(H)+\operatorname{CE}_{Q}(H_s)\\
+&+0.01\bigl[r(H-H_{\rm init})+r(a)+r(p)\bigr].
+\end{aligned}
+\end{equation}
+Here $|V|$ counts entries. CE averages trials across sampled sources using (\ref{eq:7}) with $L=I$. Query adaptation anchors to the current $H$ with $\lambda=.1$; both terms recompute residual mixing .5 about their response. AdamW uses learning rate .005, decay .001, clipping 5, and seeds 71/172/273; the final state is update 160.
+
+ACRA freezes source states before applying $L$. Common zero-calibration EA uses the mean initialization-block covariance; $L$ pairs same-class source blocks 1 and 2 under this reference. Residual moments use each source's first three blocks, its own three-block EA, and source-equal averaging after $L$. Guard blocks are Thielen 4 and Castillos 10. The artifact gives deterministic observation and role lists. Matched weighted-source refitting is separate.
+
+ACRA-CF fits $H_0$ in the $L$-weighted domain. For each source episode in the same 160-step sampling schedule, it gives equal weight to the normalized regression moments from the pooled support and episode queries and from the episode queries alone. The schedule accumulates moments without iterative parameter updates. Averaging over episodes gives $\bar G_w,\bar B_w$, and $H_0=(\bar G_w+0.1I)^{-1}\bar B_w$. The prior requires one ridge solve per source role and seed. The variants share the design, temporal operator, EA rules, and target adaptation and scoring equations. Their comparison evaluates the full source-fitting recipes. The matched controls start from the same weighted ridge estimate.
+
+For every outer target, the source participants are partitioned into five held-source groups. Each inner model and its fitted statistics exclude both the held group and the outer participant. The resulting source-validation predictions select deployment settings for each variant and calibration budget. Positive-calibration response strengths are drawn from \(\{\mathrm{disabled},0.01,0.1,1,10\}\), and metric mixing from \(\{0,0.5,1\}\). At zero calibration, response updating is disabled. Correct counts aggregated over held sources and seeds determine the first maximum in a fixed grid order. A final source role uses all outer-training participants. The selected settings are fixed before outer-query evaluation.
+
+\section{Experimental Design}
+
+\subsection{Datasets and observation roles}
+
+We use all 30 Thielen2021 participants with 20 official target classes and all 12 participants in the four-target CastillosCVEP100 mseq100 condition \cite{thielen2021,castillos2023}. The latter is distinct from Burst100. Inputs, support budgets, and held-out queries are fixed within each dataset (\TableRef{tab:protocol}). Thielen filtering is continuous-run zero-phase Hamming FIR (1,691 taps; transition widths 1 and 15 Hz), followed by epoch cropping. Castillos filtering is a fourth-order Butterworth SOS applied forward and backward within each trial. Methods receive identical preprocessed inputs within each dataset; these offline filters differ between datasets.
+
+
+
+\input{tables/protocol}
+
+
+
+Each outer LOSO fold holds out one participant (\FigRef{fig:protocol}); five held-source groups select settings before all-source refitting. Target support uses blocks 1 through $k$, for $k\in\{0,1,2,3\}$ trials per class. Queries are fixed at Thielen block 5 or Castillos blocks 11--15, giving 20 queries per participant at every budget; guard blocks 4 and 10 are excluded. Unused target observations and query statistics never fit decoder state. This boundary applies after offline preprocessing: Thielen's continuous-run noncausal filter can use neighboring raw samples.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_protocol_tnsre}
+\caption{Source-nested LOSO for both datasets. \textcolor{subsectioncolor}{(a)} Holding out one target participant leaves 29 Thielen2021 sources or 11 CastillosCVEP100 sources. Five held-source groups select settings before final source refitting. Participant icons are illustrative. \textcolor{subsectioncolor}{(b)} Each support block contains one trial per class: 20 Thielen trials or four Castillos trials. The same 20 queries per target participant are retained across $k$: 20 classes $\times$ one trial in Thielen (block 5), or four classes $\times$ five trials in Castillos (blocks 11--15). Queries never enter fitting or selection.}
+\label{fig:protocol}
+\end{figure}
+
+\subsection{Local-device evaluation across repeated sessions}
+\label{sec:local_protocol}
+
+To examine transfer to a different acquisition setup, the first author recorded ten sessions over five days (December 1--5, 2026), removing and reapplying the cap and electrodes between sessions. Sessions S1--S10 are indexed chronologically. Each session contains 15 balanced blocks with one trial per class, giving 60 trials per session and 600 trials overall. A Cyton+Daisy Wi-Fi system recorded 16 channels at a configured 500 Hz; analysis used O1, O2, Oz, Pz, P3, P4, P8, and P7, referenced to FCz with ground at Fpz. Four targets followed the official CastillosCVEP100 mseq100 codebook: 132 frames at 60 frames/s, nominally 2.2 s. A 1.0-s cue and 0.7-s rest accompanied each trial. Fixed start-marker epochs contain 1,100 samples and receive the same trialwise 1--60 Hz Butterworth preprocessing as the public Castillos data.
+
+The four-target layout matches the size of the command set for the wheelchair-mounted assistive robotic prototype (\FigRef{fig:architecture}(d), detailed in Section~\ref{sec:local_results}). In the shared-control design, each visual target selects a high-level task and the robotic controller handles the corresponding arm motion. The ten sessions measure offline decoding of the four visual targets.
+
+The public-data models and their source-selected settings were frozen before local prediction. Each method uses its 12 retained public LOSO source models, each trained on 11 public participants; neither local recordings nor their scores select checkpoints or hyperparameters. We retain the original seed budgets and alignment arms. Within each local session, one complete block is held out in turn. The earliest $k$ remaining blocks supply labeled support, corresponding to 0/4/8/12 trials at $k=0/1/2/3$. Every test block starts from the public model, so adaptation never accumulates across held-out blocks or sessions. All 15 blocks are tested once per budget. Early test blocks may use later calibration blocks, making this an offline evaluation. It measures public-to-local transfer with within-session recalibration across repeated sessions; it does not train on earlier local sessions or test calibration carried from one session to another.
+
+For each frozen source model and seed, the 60 held-out predictions are concatenated before computing accuracy and macro-F1. Seeds are averaged within source fold, followed by the 12 source folds and then the ten sessions. Reported SD describes session variation in this one participant; source folds, seeds, and sessions are not treated as independent people, and no population-level significance test is applied. All channels and trials are retained, including an S3 software marker-duration discrepancy and five delayed refresh intervals in S10. No local timing search, notch filtering, channel removal, or trial selection is used. The most recent six sessions show substantial 50-Hz interference; in S8--S10, 48--52 Hz accounts for approximately 96--99\% of the measured 1--60 Hz power across channels. Software timing records are available, but physical visual onset was not measured with a photodiode or hardware trigger.
+
+\subsection{Ethics and data use}
+The primary cohorts are public EEG recordings. The additional local-device study comprises self-recordings by the first author. Thielen2021 obtained written informed consent and approval from the local ethics committee of the Faculty of Social Sciences at Radboud University \cite{thielen2021}. The Castillos dataset documentation records signed informed consent and University of Toulouse ethics approval (CER 2020-334) \cite{castillos2023}.
+
+\textit{Draft item to complete:} Institutional ethics approval or exemption and consent documentation for the self-recordings, along with permission to publish the identifiable prototype imagery, remain to be confirmed.
+
+\subsection{Comparison models and target adaptation}
+
+Main tables compare ten neural families: EEGNet, EEGNeX, CTNet, ATCNet, HEEGNet, TimesNet, c-VEP EEGNet with layer normalization and squeeze--excitation (LN+SE), EEGConformer, Deep4Net, and MCBCS \cite{eegnet,eegnex,ctnet,atcnet,heegnet,timesnet,siamese2026,eegconformer,deep4net,cvepeegnet2026}. Extended records add GREEN and author SPDNet \cite{green2025}. Public/Braindecode architectures are unchanged; protocol wrappers control inputs and data permissions. MCBCS is a paper reconstruction. External-EA arms remain separate; TimesNet scores queries individually to avoid batch-dependent period selection.
+
+Five held-source groups select checkpoints/adaptation. Added raw-EEG models use 0/40/80/120/160/400/800-update checkpoints, batch 32, AdamW (.001 learning rate/decay, clipping 5), and 0/5/20 evaluation-mode support steps at .0001 learning rate. SPDNet retains its authors' Riemannian optimizer; MCBCS uses pairwise training, 10/20/30-epoch checkpoints and 0/5/20 support steps. No target-gradient steps occur at $k=0$.
+
+HEEGNet uses its official trainer/Riemannian optimizer (float64, sliced-Wasserstein .5, batch 50, two domains), with 0/10/20/30/50/75/100-epoch checkpoints. It refits support-domain moments at positive $k$, retains source moments at $k=0$, and uses no target-gradient updates.
+
+EEGNet additionally receives head-only, full-network, and source-anchored fine-tuning controls. Held sources select learning rate $10^{-4}$ or $10^{-3}$ and 0/5/20/50 steps; the anchored arm adds squared source departure with coefficient .01 or .1. Batch-normalization statistics are frozen and dropout is disabled during adaptation. FT denotes fine-tuning with labeled target support only; the main tables show full-network FT. Other variants are retained in the result archive.
+
+Public third-party TransferLCMV \cite{transferlcmv} uses pseudo-count four, Ledoit--Wolf covariance, and a source/support-only wrapper. It uses the same float64 linear system with a GPU backend for the external-EA arm and the public NumPy CPU solver for the no-external-EA arm. The latter recomputes source covariance and templates from unaligned trials using the same source observations and target splits.
+
+Protocol-adapted Miao TTCA uses repeated-code observations: early sources at $k=0$, replaced by target support at positive $k$. A one-trial decline therefore compares different fitting information. Author settings are \texttt{tmax}=.16, $\alpha=.9$, two bands, band method 3, jitter 1, no learned filter, internal filtering/0.14-s discard, and stable Chebyshev SOS evaluation. Complete companion results also include TTstCCA. Both adapters replace the original white-noise/spelling stimulus conditions with this study's repeated-code calibration; their scores measure protocol transfer, not original-setting reproduction.
+
+\textit{Availability:} Public recordings \cite{thielen2021,castillos2023} and upstream baseline installations are separate dependencies. The accompanying \nolinkurl{ACRA_reproducibility_v20261214.zip} provides executable ACRA preprocessing, training and deployment, array verification, frozen analyses, and baseline provenance. It includes the Castillos setting audit, public-trained decoder states, local session summaries, and 50-Hz replay code. The manuscript source includes scripts and receipts for the additional no-external-EA evaluations. A fresh local replay requires the original self-recorded epochs and evaluation files.
+
+HEEGNet, full-FT EEGNet and LN+SE EEGNet use seeds 71/172/273, each with five-group source selection and all-source refitting. Other neural recipes remain single-seed. Repeated-model metrics are averaged within participant. Cross-family comparisons match inputs and target permissions; matched source-fitting controls additionally match training budgets.
+
+These are fixed-budget comparisons. For LN+SE EEGNet, source selection reaches the 20-step adaptation limit in 540/540 positive-budget settings on Thielen2021 and 187/216 on CastillosCVEP100. At the selected checkpoints, increasing adaptation from five to 20 steps improves held-source accuracy by 1.68--2.44 and 0.59--1.53 points, respectively, across alignment arms and positive budgets. The saved validation grids therefore do not establish adaptation convergence.
+
+Neural source banks use Thielen blocks 1--3/5 (80 trials/source) and Castillos blocks 1--9/11--15 (56/source). ACRA's subsets are defined above; matched weighted controls use 80/32 unique observations. Source episode queries are allowed training data; outer-target queries never enter fitting or selection.
+
+\subsection{Metrics and statistical analysis}
+
+We report accuracy, macro-F1, and stimulus-only information transfer rate (ITR) from saved predictions. Seed metrics are averaged within each participant before computing cohort means and sample SDs; this is not an ensemble. The participant is the statistical unit for the public-cohort analyses; the local sessions are summarized descriptively as specified in Section~\ref{sec:local_protocol}. With $J$ classes, accuracy $q$, and nominal stimulus duration $t$,
+\begin{equation}
+\label{eq:8}
+\mathrm{ITR}=\frac{60}{t}\!\left[\log_2 J+q\log_2q+(1-q)\log_2\frac{1-q}{J-1}\right].
+\end{equation}
+Chance-or-lower accuracy is assigned zero, with limiting values at the endpoints. ITR is computed before cohort averaging and excludes calibration, feedback, and intertrial intervals. This stimulus-only convention avoids conflating a decoding rate with an operational communication rate \cite{itrpractice}. Calibration acquisition time and computation are reported separately.
+
+Neural comparisons form one Holm-48 family (three models, two alignment arms, four budgets, two datasets). \texttt{default\_rng(182711)} draws 20,000 paired-participant percentile bootstraps, then sign permutations. The statistic is the absolute summed correct-count difference out of 60, including ties in the tail. Twelve participants use all 4,096 signs; 30 use 100,000 draws with $p=(1+\#\{T_b\geq T_{\rm obs}\})/100001$. Comparisons between source-prior variants use paired-participant $t$ intervals. Inference conditions on fitted LOSO outcomes. Regularization and response/metric interventions each have separate Holm-18 families; the latter uses two-sided Wilcoxon tests after removing zeros rounded to 10 decimals. Plot intervals are descriptive participant $t$ intervals.
+
+\subsection{Mechanism and resource experiments}
+
+Three experiments, separate from the primary decoder, isolate deployment operations, permitted response-update directions, and source-fitting objectives.
+
+The deployment intervention fixes source state and temporal weighting and crosses response updating with diagonal versus residual scoring. EA and residual statistics use sources at $k=0$ and labeled support otherwise. Response strength is 0.1; residual mixing is 0.5 when enabled. At $k=0$, Fixed/Updated coincide under each metric. Positive-$k$ fixed-response conditions still use support EA and the specified metric.
+
+A matched response-space experiment permits no update, diagonal channel gains, source-channel recombination, or a full response update under the same support objective and prior penalty. A channel map $H_s=H_0W$ keeps every adapted response column in the span of $H_0$, whose rank is at most $C$. Full correction can also change directions outside that span in the $R$-dimensional event--delay space. If $Z^\top PZ=I$, a shared increment space gives
+\begin{equation}
+\label{eq:9}
+H_s=H_0+Z(Z^\top G_sZ+0.1I)^{-1}Z^\top(B_s-G_sH_0).
+\end{equation}
+For the channel family, $Z=P^{-1/2}\operatorname{orth}(P^{1/2}H_0)$; the full response family recovers (\ref{eq:4}). Diagonal gains use one direction per output channel. These nested spaces minimize a common regularized support objective; larger spaces do not guarantee better query accuracy. Effective complexity is allowed to differ. A second all-fold experiment selects regularization separately for each family and budget from disabled/.01/.1/1/10 using all held-source participants and three seeds, with first-maximum tie breaking. It records effective degrees of freedom and tests robustness to regularization choice; the fixed-penalty diagnostic remains separate.
+
+Zero-calibration controls evaluate the source-fitted components that operate before support is available. Temporal recipes use an identity operator, repeat-difference spectra, pooled spectra, repeat sums, or frequency-permuted weights. Each recipe retains its own held-source selection, so these are recipe comparisons, not fixed-configuration single-component interventions. Matched source-fitting controls compare ACRA-CF, source-supervised classification, and episodic objectives under common initialization, observations, seeds, update schedules, and selection grids. The main text reports the zero-budget comparisons; complete tables are retained in the companion results.
+
+Timing uses seed 71, RTX 4090, PyTorch 2.6.0+cu124, one CPU thread and float32. Two warm-ups precede three/five synchronized preparation/query repetitions. Processed CPU inputs include normalization, EA and device transfer; designs, states and templates reside on GPU. Preparation computes $L$-transformed statistics, response updates and templates; query processing applies $L$ and matching. Stimulus time is separate; raw preprocessing, I/O and training are excluded. Times are medians of participant medians.
+
+\section{Results}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/performance_grouped_k0123}
+\caption{Accuracy on (a) Thielen2021 (n=30) and (b) CastillosCVEP100 (n=12). The key maps left-to-right bars to $k=0,1,2,3$ trials/class. Bars: participant means; whiskers: sample SD, unclipped; points: individuals. Three seeds are averaged per participant, except TransferLCMV (one). Dotted lines: chance (5\%/25\%). E-FT: EEGNet full-network support fine-tuning; cEEG: c-VEP EEGNet (LN+SE); H-EA/H+EA: HEEGNet without/with external Euclidean alignment (EA); LCMV: public TransferLCMV. The divider precedes ACRA-CF (closed-form prior) and ACRA (learned prior). All arms except H-EA use external EA; H-EA omits external EA only.}
+\label{fig:calibration}
+\end{figure*}
+
+\subsection{Calibration-dependent decoding}
+
+With external EA, both ACRA variants improve from zero calibration as support arrives (\FigRef{fig:calibration}; \TablesRef{tab:th}{tab:cv}). The tables show the two external-alignment arms side by side. The c-VEP EEGNet row denotes the LN+SE configuration. Boldface marks the largest displayed mean across arms for each budget. Settings are source-selected per budget, with significance assessed separately.
+
+
+
+\input{tables/table1}
+
+
+
+
+
+\input{tables/table2}
+
+
+
+On Thielen2021, ACRA rises from 75.50\% to 91.67\% with one trial per class and 94.56\% with three. Three-seed full-network EEGNet + EA reaches 70.39/72.22/76.22\% across positive budgets; c-VEP EEGNet (LN+SE) + EA reaches 71.67/72.44/73.50\%. Both neural comparators receive support updates.
+
+Against three-seed HEEGNet + EA on Thielen2021, the positive-calibration differences are 15.89, 16.78, and 18.94 percentage points. Paired bootstrap 95\% intervals are [9.28, 23.56], [10.06, 24.50], and [11.56, 27.11], respectively; all three Holm-48 adjusted $p$-values are .00048. At every positive budget, ACRA also exceeds the no-external-EA HEEGNet arm and both arms of the other two repeated baselines (all 18 adjusted $p=.00048$).
+
+On CastillosCVEP100, ACRA reaches 94.17/97.78/99.17\% at $k=1,2,3$, versus 90.97/93.33/93.61\% for three-seed full-network EEGNet + EA and 92.64/92.78/93.61\% for HEEGNet + EA. Zero-calibration HEEGNet without external EA gives 93.19\%, versus ACRA's 92.22\%. All 18 positive-budget mean differences favor ACRA; none meets the Holm-48 adjusted significance threshold.
+
+Without external EA, ACRA achieves 70.22\% and 88.06\% at $k=0$ and 90.72\% and 92.50\% at $k=3$ on Thielen2021 and CastillosCVEP100, respectively. ACRA-CF reaches 70.39\% and 88.61\% at $k=0$ and 89.94\% and 96.11\% at $k=3$. The proposed variants attain higher public-cohort means with external EA at every tested budget.
+
+With external EA, ACRA-CF reaches 93.06\% at Thielen2021 $k=1$ and 97.50\% at CastillosCVEP100 $k=3$. ACRA minus ACRA-CF differences span $-1.39$ to $+2.22$ and $+0.28$ to $+2.22$ points, respectively. All eight paired-participant 95\% $t$ intervals include zero, without establishing equivalence. These results motivate separating response correction from source-prior fitting.
+
+Across $k=0,1,2,3$, ACRA macro-F1 is 71.57, 90.12, 91.92, 93.24\% on Thielen2021 and 91.64, 94.17, 97.79, 99.16\% on CastillosCVEP100. Corresponding stimulus-only ITRs are 39.74, 53.31, 54.59, 55.80 and 43.56, 45.76, 50.66, 52.88 bits/min. These rates reflect each dataset's class count and stimulus duration.
+
+
+
+\subsection{What supports decoding before calibration?}
+
+At $k=0$, the shared response, source alignment, temporal weighting, and source channel scoring give 75.50\% on Thielen2021 and 92.22\% on CastillosCVEP100. All fitted state is source-derived. Three-seed HEEGNet without external EA gives 75.00\% and 93.19\%, placing ACRA alongside a strong immediate-use comparator.
+
+Zero-budget controls examine components that remain active. Replacing temporal weighting with the identity operator gives 72.67\% and 91.67\%; frequency-permuted weights give 71.11\% and 90.14\%. Pooled-spectrum and repeat-sum estimates give 75.44/75.61\% and 92.08/92.36\%, respectively. These source-selected recipe comparisons favor frequency-structured matching over the identity and scrambled controls without establishing a unique repeat-difference estimator advantage.
+
+At zero calibration, the response-update switch leaves every participant's prediction unchanged: fixed and updated conditions both yield 75.50/92.22\% with diagonal scoring and 74.50/92.08\% with source residual scoring. Zero-budget results measure the transferred decoder; positive-budget contrasts measure the support correction.
+
+\subsection{Which deployment operation supplies the adaptation gain?}
+
+With support EA, temporal weighting, and the source diagonal metric fixed, replacing $H_0$ by $H_s$ increases mean true-template similarity at $k=1$ from 0.091 to 0.140 on Thielen2021 and from 0.107 to 0.137 on CastillosCVEP100 (\FigRef{fig:response}). Paired changes are 0.049 [0.040, 0.057] and 0.029 [0.004, 0.055], with descriptive participant-level 95\% intervals. Gains across $k=1,2,3$ are 0.049/0.052/0.057 and 0.029/0.047/0.058, respectively. Fixed waveform examples accompany all-participant distributions. Query labels identify the true template retrospectively and never fit the decoder.
+
+We isolate response updating and channel-metric construction at fixed source learning, response strength 0.1, and residual mixing 0.5 (\FigRef{fig:ablation_effects}). Response effects compare updated versus fixed responses under residual scoring; metric effects compare residual versus diagonal scoring after updating. Interaction is the difference of metric effects between updated and fixed responses. These fixed diagnostics remain separate from the source-selected main tables. The plotted effects use $k=1,2,3$, where a support-driven response correction is available; the zero-budget component results are reported above.
+
+On Thielen2021, updating the response under the residual metric adds 14.28, 14.61, and 16.00 points relative to the fixed-response condition. All three paired intervals are positive and all Holm-18 p-values are below 0.001. The corresponding CastillosCVEP100 mean gains are 2.92, 4.58, and 6.53 points, with wider participant-level intervals.
+
+After response updating, diagonal and residual scoring perform similarly; neither residual scoring nor its interaction shows a consistent positive effect. The ablation supports response adaptation as the main mechanism, with residual covariance retained as a selectable scoring component.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_response_correction}
+\caption{Support-driven response correction with nuisance transformations held fixed. (a,b) Predeclared examples use participant 1, seed 71, $k=1$, the first class-0 held-out query, channel index 0, and the first 0.8~s. Signals are separately standardized over complete trials; amplitudes are not in microvolts. (c,d) True-class template similarity gain, $H_s$ minus $H_0$, at $k=1,2,3$ trials per class. Points represent all 30 and 12 participants, respectively, each averaging 20 queries and three seeds. Half violins describe distributions; diamonds and whiskers indicate means and descriptive 95\% $t$ intervals. Numbers report mean gains; dashed lines denote no change. Both templates use identical support-only EA, temporal weighting, and the source diagonal channel metric; only $H$ changes. Query labels serve retrospective evaluation only. These similarities do not replace the primary-decoder accuracy results.}
+\label{fig:response}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/ablation_effect_forest}
+\caption{Support-driven adaptation effects at $k=1,2,3$. Points and whiskers show mean accuracy changes and descriptive 95\% $t$ intervals across participants, averaging three seeds within each participant. Rows separate response, metric, and interaction effects defined in the text. Colors and shapes denote trials per class; dashed lines mark zero. Asterisks denote paired Wilcoxon $p<.001$ after Holm correction across all 18 contrasts.}
+\label{fig:ablation_effects}
+\end{figure*}
+
+
+
+
+
+
+\input{tables/update_space}
+\input{tables/cost_tnsre}
+
+
+
+\subsection{Response flexibility and regularization}
+
+Full response correction exceeds source-channel recombination on Thielen2021 under a common penalty (\TableRef{tab:update_space}). Fixed-penalty intervals are descriptive paired-participant $t$ intervals; source-selected intervals use paired bootstraps and Holm-18 sign-permutation tests. Both average three seeds within participant, separately from primary results.
+
+CastillosCVEP100 shows a different complexity trade-off. Channel mapping gives 97.50\% at k=1 versus 95.00\% for full response correction; both reach 97.78\% at k=2, and full correction reaches 99.58\% at k=3. These fixed diagnostics illustrate how support and constraints affect useful update directions; they do not replace primary results.
+
+Selecting regularization separately for each update family narrows the Thielen2021 full-response advantage; no difference survives Holm-18. CastillosCVEP100 gives higher channel-mapping means at $k=1$. Thus, a larger response space provides useful directions, but its observed advantage under a common penalty also depends on how strongly each family is regularized. Calibration budget and regularization jointly determine how much response freedom is useful.
+
+
+
+
+\subsection{Learning the transferable response}
+
+Matched source-fitting controls ask whether adaptation-aware episodic learning improves immediate decoding beyond source-supervised fitting. Zero-calibration means are 73.28/74.83/74.89/75.06\% on Thielen2021 and 90.00/92.36/91.81/91.81\% on CastillosCVEP100 for ACRA-CF, source-supervised classification, identity-precision episodic learning, and learned-precision episodic learning. Episodic-versus-supervised contrasts have Holm-4 $p=1$. Both learned objectives produce useful source responses; these comparisons do not resolve an episodic advantage.
+
+
+
+\subsection{Deployment costs}
+
+The learned state contains 336 response coefficients, 42 precision logits, and eight channel logits: 386 scalars, or 1,544 float32 bytes (\TableRef{tab:cost}). Normalization invariances make this a stored-value count rather than independent degrees of freedom. Additional state includes designs, templates, transforms, sufficient statistics, and buffers. Dense designs/templates occupy 7.224/1.376 MB on Thielen2021 and 0.7392/0.1408 MB on CastillosCVEP100; learned-state size and deployment memory are distinct.
+
+Positive-budget preparation takes 7.16--23.52 ms on Thielen2021 and 2.54--3.71 ms on CastillosCVEP100. Decoder processing takes 0.77--0.83 ms per preprocessed query, including normalization, alignment, CPU-to-GPU transfer, temporal weighting and scoring. This benchmark starts after offline filtering. Closed-loop latency also depends on stimulus presentation, display-to-EEG synchronization, packet buffering, and causal filter delay. Absolute RSS after batch-20 inference is 1.236--1.255/1.060--1.069 GiB, including runtime and benchmark data. Single-query peak CUDA allocation adds 1.379/0.168 MiB above pre-query allocations of 45.142--48.452/34.491--34.895 MiB, respectively. Dense operations account for 0.6192/0.1760 MMACs (1.2384/0.3520 MFLOPs), excluding FFTs, solves, eigendecompositions, normalization and reductions.
+
+\subsection{Public-to-local transfer across ten sessions}
+\label{sec:local_results}
+
+Direct transfer to the local device is considerably harder than public-cohort LOSO evaluation (\TableRef{tab:external_sessions}). With external EA, ACRA's zero-calibration accuracy is 28.38\%, compared with the four-class chance level of 25\%; session means range from 19.40\% to 36.11\%. Within-session calibration raises its ten-session mean to 54.30\% and 80.09\% with one and two trials per class, respectively, followed by 72.02\% with three. Corresponding macro-F1 values are 27.43/53.97/80.05/71.78\%. These averages use every session and all 600 trials at each budget.
+
+At $k=2$, ACRA with EA gives the largest displayed mean, 14.28 percentage points above full-network EEGNet with EA. With EA, ACRA-CF reaches 31.97/58.88/79.62/80.67\%, exceeding ACRA with EA at $k=0,1,3$ and giving the highest displayed means at $k=1$ and $k=3$. Protocol-adapted TTCA with EA gives the largest zero-calibration mean, 35.29\%. Without external EA, ACRA and ACRA-CF reach 43.28\% and 47.81\% at $k=3$. The local recordings show that external EA contributes substantially to few-trial performance after this change in acquisition setup.
+
+Adding a third support block lowers ACRA's mean by 8.06 points relative to $k=2$, whereas ACRA-CF rises by 1.05 points, using unrounded means. The settings were selected separately for each budget using public sources and then frozen; these outcomes therefore compare deployed calibration recipes, rather than isolating sample count alone. Reapplied electrodes, acquisition shift, and recorded interference accompany substantial session variation, but their individual effects cannot be separated by these recordings.
+
+In the external-EA arm, at $k=1$, ACRA selects $\lambda=0.1$ in 8/12 folds and $\mu>0$ in 3/12. ACRA-CF selects $\lambda=1$ in 7/12 folds and $\mu>0$ in 2/12. At $k=2$, ACRA selects $(\lambda,\mu)=(0.01,0)$ in all 12 folds. At $k=3$, all select the stronger penalty $\lambda=0.1$ and six select $\mu>0$. ACRA-CF most often selects $\lambda=1$ at $k=2,3$ (9/12 and 11/12), with residual mixing in zero and three folds, respectively.
+
+In an exploratory paired replay, we applied a 50-Hz notch ($Q=30$, forward and backward within each epoch) before the original bandpass. Both variants used the same public checkpoints, budget-specific settings and local splits as in the primary evaluation. With the notch, ACRA reached 79.06\% at $k=2$ and 79.89\% at $k=3$. Its $k=3$ accuracy increased by 7.87 points and the $k=3$ minus $k=2$ gap shifted from $-8.06$ to $+0.83$ points. ACRA-CF reached 82.36\% and 83.59\%, respectively. The replay measures sensitivity to this preprocessing change. Support size, penalty and residual mixing still vary together across budgets.
+
+\input{tables/external_sessions}
+
+\FigRef{fig:robot_prototype} shows the physical integration of the wheelchair, arm, and four-target c-VEP display. The hierarchical shared-control design uses decoded visual targets to select tabletop tidying, tabletop cleaning, elevator button pressing, or medicine bottle retrieval. The robotic controller handles the arm trajectory for the selected task. In the ten offline sessions, ACRA with external EA achieved 80.09\% mean four-class accuracy with two labeled trials per class. The eight calibration trials contain 17.6~s of visual stimulation and take additional time for cues, rests, and signal processing. The result quantifies recalibration at the command-selection stage.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig6_robotic_prototype}
+\caption{Proof-of-concept wheelchair-mounted assistive robotic prototype with an EEG cap and a four-target c-VEP display. The shared-control design maps visual targets to commands for (a) tabletop tidying with a banana, (b) tabletop cleaning with a cloth, (c) elevator button pressing, and (d) medicine bottle retrieval. The robotic controller executes the task-specific arm motion. \TableRef{tab:external_sessions} reports offline public-to-local decoding for the four-target \texttt{mseq100} configuration.}
+\label{fig:robot_prototype}
+\end{figure*}
+
+\section{Discussion}
+
+\subsection{One transferable response, two deployment modes}
+
+ACRA's shared multichannel response connects immediate source-only decoding and support-driven codebook correction. The few-trial gains demonstrate this mapping's value as an adaptation target.
+
+PyntBCI's temporal-prior extension \cite{pyntbci} updates temporal CCA components with fixed spatial vectors; its supervised non-ensemble mode shares responses without query fitting. TTstCCA \cite{miao2024} estimates target spatial filtering and source-template weights. ACRA corrects the $42\times8$ multichannel response (\ref{eq:4}), regenerating templates $D_cH_s$ from codes and support without separate white-noise calibration or query fitting.
+
+Support can alter event--delay structure beyond channel mixtures, while anchoring controls weakly observed directions. Matched controls test these directions; protocol-adapted TTstCCA instead evaluates stimulus-setting transfer.
+
+\subsection{Adaptation freedom matched to available evidence}
+
+Channel recombination restricts updates to the source response's span; full correction adds event--delay directions. These improve Thielen2021 accuracy under a common penalty, but family-specific regularization narrows the difference, and CastillosCVEP100 favors channel constraints at the smallest budget. Source-only selection should therefore consider update space and regularization together.
+
+Both source-prior fits support the same anchored correction. With external EA, ACRA's public zero-calibration means exceed ACRA-CF's by 2.22 points on each cohort, with paired intervals that include zero, and ACRA reaches the highest public means at $k=3$. ACRA-CF fits its source response without gradient updates and reaches the highest local mean at $k=3$ with EA under the original preprocessing. These differences accompany changes in source fitting, prior precision, and channel weighting. The deployment interventions identify shared response correction as the main adaptation operation with EA held fixed. The matched controls leave the episodic advantage unresolved, and residual-metric effects vary across budgets. This compact, code-dependent approach complements recent TNSRE findings on streamlined EEG decoding \cite{wei2026}.
+
+With external EA at $k=3$, all 12 public Castillos folds for ACRA select $\lambda=0.1$, up from $0.01$ at $k=2$, and six enable residual-covariance mixing. Holding each budget's settings fixed, the 50-Hz notch replay (Section~\ref{sec:local_results}) improves the local $k=3$ mean by 7.87 percentage points and changes the $k=3$ minus $k=2$ difference from $-8.06$ to $+0.83$ points. ACRA-CF selects $\lambda=1$ in 11 folds and diagonal scoring in nine at $k=3$, and its local mean rises from 79.62\% to 80.67\% under the original preprocessing, providing a gradient-free option for this acquisition setup.
+
+\subsection{Calibration cost and deployment scope}
+
+One trial per class requires 84/8.8 s of Thielen2021/CastillosCVEP100 stimulus, far exceeding processing time. Some participants retain substantial errors at $k=3$ (\FigRef{fig:calibration}).
+
+Online adaptation using unsupervised information, error-related potentials \cite{spuler2012}, or representative-based cold starts \cite{coldstart2023} complements the present inductive setting, which isolates labeled calibration from test-stream updates.
+
+Repeated local sessions extend the evaluation to new recordings and a different device. Recalibrating the response recovers substantial accuracy, yet direct transfer remains near chance and the third support block does not consistently help. The local study therefore identifies stable calibration under acquisition shift as a deployment requirement. The ten sessions characterize offline decoding and within-session recalibration for one participant. \FigRef{fig:robot_prototype} documents the physical assistive setup. Online evaluation would require additional participants, hardware measurements of stimulus onset, and closed-loop trials that measure idle-state false activations and task completion.
+
+Both public cohorts informed development; source-nested LOSO separates fitting and evaluation within them, without an unused confirmation cohort. Evaluation uses 20 queries per participant and offline noncausal preprocessing. Cross-family budgets differ; matched controls isolate source fitting and adaptation. Prospective validation should assess new participants, causal acquisition, and operational feedback.
+
+\section{Conclusion}
+
+Anchored code-response adaptation transfers and personalizes one compact stimulus-to-EEG mapping. Source-nested LOSO yields 75.50\% and 92.22\% without calibration, rising to 94.56\% and 99.17\% with three trials per class. Controlled experiments identify shared response correction as the main adaptation operation and relate its useful freedom to calibration and regularization. ACRA-CF provides the same correction with a gradient-free source-prior fit. Ten local-device sessions further show ACRA recovering from 28.38\% to 80.09\% with two calibration trials per class, and ACRA-CF reaching 80.67\% with three. With 386 stored learned scalars and millisecond-scale processed-query computation, ACRA offers a compact basis for immediate c-VEP decoding and response personalization.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

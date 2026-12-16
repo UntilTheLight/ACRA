@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Accuracy, descriptive 95\% confidence intervals, macro-F1, and stimulus-only ITR of the retained decoder. ITR excludes calibration and intertrial overhead.}
+\label{tab:metrics}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+\toprule
+Dataset & $k$ & Accuracy (\%) & 95\% CI (\%) & Macro-F1 (\%) & ITR (bits/min) \\
+\midrule
+Thielen2021 & 0 & $75.50\pm27.47$ & 65.24--85.76 & 71.57 & 39.74 \\
+Thielen2021 & 1 & $91.67\pm17.08$ & 85.29--98.04 & 90.12 & 53.31 \\
+Thielen2021 & 2 & $93.44\pm12.65$ & 88.72--98.17 & 91.92 & 54.59 \\
+Thielen2021 & 3 & $94.56\pm11.91$ & 90.11--99.00 & 93.24 & 55.80 \\
+CVEP100 & 0 & $92.22\pm11.31$ & 85.04--99.41 & 91.64 & 43.56 \\
+CVEP100 & 1 & $94.17\pm8.75$ & 88.61--99.72 & 94.17 & 45.76 \\
+CVEP100 & 2 & $97.78\pm4.10$ & 95.17--100.38 & 97.79 & 50.66 \\
+CVEP100 & 3 & $99.17\pm1.95$ & 97.93--100.40 & 99.16 & 52.88 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

@@ -1,0 +1,14 @@
+{
+  "thielen": {
+    "folds": 30,
+    "score_groups": 120,
+    "ea_parity_max_abs_error": 2.042810365310288e-14,
+    "noea_max_normal_equation_relative_error": 3.588266227210783e-07
+  },
+  "cv100": {
+    "folds": 12,
+    "score_groups": 48,
+    "ea_parity_max_abs_error": 8.881784197001252e-15,
+    "noea_max_normal_equation_relative_error": 4.706270098618176e-08
+  }
+}

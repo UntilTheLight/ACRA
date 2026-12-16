@@ -1,0 +1,17 @@
+{
+  "status": "passed_complete_baseline_provenance",
+  "remote_requested": 432,
+  "remote_records": 516,
+  "remote_errors": [],
+  "merged_records": 1848,
+  "merged_selected_settings": 7392,
+  "added_original_records": 516,
+  "complete_source_roles_checked": 516,
+  "single_seed_accuracy_cells_matched": 1056,
+  "original_wrapper_protocol_hashes_verified": 1032,
+  "reused_original_hashes_verified": 168,
+  "upstream_identity_errors": {},
+  "coverage_gaps": [],
+  "metadata_sha256": "63246fe1464b5567d336bd01ece766d7c704a2dece2880928c4f00a8f48691ec",
+  "scope": "Read-only retrieval of explicitly named original files and deterministic metadata/prediction checks; no training or selection rerun."
+}

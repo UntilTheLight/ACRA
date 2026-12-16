@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering\scriptsize
+\caption{Fixed deployment interventions on Thielen2021, accuracy (\%), mean $\pm$ SD. Source state is held fixed. EA uses sources at $k=0$ and support at positive $k$. Response strength is 0.1; residual mixing is 0.5 when enabled.}
+\label{tab:ablation-th}
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Response / metric & $k=0$ & $k=1$ & $k=2$ & $k=3$ \\
+\midrule
+Fixed / diagonal & $75.50\pm27.47$ & $77.83\pm21.97$ & $79.22\pm21.41$ & $78.89\pm21.85$ \\
+Fixed / residual & $74.50\pm28.75$ & $77.89\pm22.91$ & $78.72\pm22.81$ & $78.39\pm23.10$ \\
+Updated / diagonal & $75.50\pm27.47$ & $92.56\pm14.46$ & $94.06\pm11.73$ & $94.28\pm12.27$ \\
+Updated / residual & $74.50\pm28.75$ & $92.17\pm14.47$ & $93.33\pm13.09$ & $94.39\pm11.60$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}{\scriptsize At $k=0$, no response update is performed, so Fixed and Updated coincide for each metric. Residual statistics use sources only. These fixed diagnostic settings differ from the source-selected main comparison.}
+\end{table}

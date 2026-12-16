@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Fixed deployment interventions on CastillosCVEP100, accuracy (\%), mean $\pm$ SD. These fixed diagnostic settings are separate from the source-selected main comparison.}
+\label{tab:ablation-cv}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{0.95in}ccc@{}}
+\toprule
+Response / metric & $k=1$ & $k=2$ & $k=3$ \\
+\midrule
+Fixed / diagonal & $92.08\pm12.52$ & $92.50\pm12.60$ & $92.64\pm12.60$ \\
+Fixed / residual & $92.08\pm12.52$ & $92.50\pm12.18$ & $92.64\pm12.22$ \\
+Updated / diagonal & $95.00\pm7.69$ & $97.78\pm3.51$ & $99.58\pm1.44$ \\
+Updated / residual & $95.00\pm7.69$ & $97.08\pm4.50$ & $99.17\pm1.95$ \\
+\bottomrule
+\end{tabular*}
+\end{table}

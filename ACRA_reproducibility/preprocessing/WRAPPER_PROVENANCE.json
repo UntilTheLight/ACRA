@@ -1,0 +1,29 @@
+{
+  "format": "acra_preprocessing_wrapper_provenance_v1",
+  "sources": [
+    {
+      "original_source": "prepare_thielen_n1.py",
+      "original_sha256": "70045a55b2d1b15daad340a8223307ef744567b722e629fe25ec352be9522701",
+      "new_wrapper": "preprocessing/raw_to_npz.py",
+      "wrapper_sha256": "ff53eb9ead1bbb443d6d3463ed6f979b8eaf3d775cd7b119357870334ecba91a",
+      "changes": "Replace hardcoded paths with CLI; bind exact raw hashes and array identities; explicit original filter parameters; preserve original conversion math; archive originals unchanged."
+    },
+    {
+      "original_source": "prepare_thielen_frozen.py",
+      "original_sha256": "271698ce219efde6f33f5f65230676c7c8e5c00877c867dda641f47fcba15948",
+      "new_wrapper": "preprocessing/raw_to_npz.py",
+      "wrapper_sha256": "ff53eb9ead1bbb443d6d3463ed6f979b8eaf3d775cd7b119357870334ecba91a",
+      "changes": "Replace hardcoded paths with CLI; bind exact raw hashes and array identities; explicit original filter parameters; preserve original conversion math; archive originals unchanged."
+    },
+    {
+      "original_source": "n3_third_dataset_20261029/snapshot/prepare.py",
+      "original_sha256": "4694fd80cd3428ac29a6f0cde816eee529c61366136843bbb6b9995d19bbae97",
+      "new_wrapper": "preprocessing/raw_to_npz.py",
+      "wrapper_sha256": "ff53eb9ead1bbb443d6d3463ed6f979b8eaf3d775cd7b119357870334ecba91a",
+      "changes": "Replace hardcoded paths with CLI; bind exact raw hashes and array identities; explicit original filter parameters; preserve original conversion math; archive originals unchanged."
+    }
+  ],
+  "historical_loader_copy": "historical/portable_run_nested_20261117.py",
+  "canonical_reference_sha256": "f4543e0b9528a898c944214fc9e09e1c0a598c1ed0ae6f6f0ed8cd3e1a33e916",
+  "validation": "Thielen subject1 five GDF blocks plus CV100 all12 original SET/FDT; complete30/12 loader acceptance and corruption rejection; no training"
+}

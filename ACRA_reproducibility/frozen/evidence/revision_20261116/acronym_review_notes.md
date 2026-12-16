@@ -1,0 +1,3 @@
+# Acronym advisory interpretation
+
+The generic checker consumes expanded LaTeX, not a clean semantic manuscript. It flags class options, header words, mathematical products, electrode names and bibliography fields (BEGIN/END, AND, LD/LX, etc.); these are not missing scientific definitions. This revision preserves the established manuscript terminology. ACRA, c-VEP, EA and the protocol definitions are present; model/software names are linked to their cited sources. The advisory is retained for coverage transparency, not treated as a clean linguistic proof or a new reviewer finding. Abstract coverage is partial in this generic parser; the abstract was unchanged.

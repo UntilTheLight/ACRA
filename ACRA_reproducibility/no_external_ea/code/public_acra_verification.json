@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "complete_folds": 42,
+  "models": 2,
+  "participant_metric_groups": 336,
+  "predictions": 20160,
+  "ea_cpu_parity": {
+    "thielen": {
+      "all_choices_and_predictions_equal": true,
+      "max_score_error": 2.8312206268310547e-06
+    },
+    "cv100": {
+      "all_choices_and_predictions_equal": true,
+      "max_score_error": 1.430511474609375e-06
+    }
+  },
+  "plan_sha256": "36dc09cb08154495f0dcd642bd53cf08c26837f935dd53fa12784fc36afe7a13",
+  "hash_bound_outputs": true,
+  "outer_query_ids_match_ea": true,
+  "query_fit": false,
+  "no_external_ea_in_source_and_target": true,
+  "runtime_device": "cpu"
+}

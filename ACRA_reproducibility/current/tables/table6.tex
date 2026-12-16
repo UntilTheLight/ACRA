@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Matched-objective adaptation spaces, accuracy (\%). All variants use support EA, the same prior penalty, and a diagonal scoring metric; no source retraining or target selection.}
+\label{tab:subspace}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+Dataset & Adaptation space & $k=1$ & $k=2$ & $k=3$ \\
+\midrule
+Thielen2021 & Fixed source response & 77.83 & 79.22 & 78.89 \\
+Thielen2021 & Diagonal channel gains & 82.17 & 83.50 & 83.56 \\
+Thielen2021 & Full channel map & 88.50 & 89.17 & 88.72 \\
+Thielen2021 & Full response update & 92.56 & 94.06 & 94.28 \\
+CVEP100 & Fixed source response & 92.08 & 92.50 & 92.64 \\
+CVEP100 & Diagonal channel gains & 92.92 & 93.06 & 93.06 \\
+CVEP100 & Full channel map & 97.50 & 97.78 & 98.33 \\
+CVEP100 & Full response update & 95.00 & 97.78 & 99.58 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

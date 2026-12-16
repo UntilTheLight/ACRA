@@ -1,0 +1,25 @@
+{
+  "status": "passed_update_space_checks",
+  "new_training": false,
+  "portable_relative_inputs": true,
+  "cohorts": {
+    "thielen": 30,
+    "cv100": 12
+  },
+  "table_rows_verified": 6,
+  "table_regime_combinations_verified": 12,
+  "selected_contrasts_replayed": 18,
+  "selected_holm_family_size": 18,
+  "seed_handling": "three seeds averaged within participant",
+  "fixed_interval": "paired participant t; descriptive",
+  "selected_interval": "20000 paired percentile bootstraps; RNG182711, bootstrap before signs",
+  "sign_test": "exact 4096 signs for n12; 100000 draws plus-one rule for n30",
+  "scope": "Replay of existing fitted LOSO outcomes, not independent data confirmation.",
+  "files": {
+    "data\\original\\subspace_subjects.csv": "71bd41fddd6c7f33633c20f1ae91ba266843c6e54659c64d70a6d3a267807f96",
+    "data\\original\\subspace_contrasts.csv": "15b88e124a279058c25227e603a192294ab3920a1b2c51fae267218a599f3306",
+    "data\\original\\selected_subspace_subjects.csv": "73e7b04c82c906a07c834ae9e70516c9025ff9390bb5c5d73a74422dbf84ccc4",
+    "data\\original\\selected_subspace_contrasts.csv": "3ffe491e21e596b57cf34524a215670bbdf3620e0121437b2668d79693762012",
+    "tables\\update_space.tex": "5989295f46c6526609b5e4dc6299616d342f1a001c69fec4c8cd687cc28d3cb2"
+  }
+}

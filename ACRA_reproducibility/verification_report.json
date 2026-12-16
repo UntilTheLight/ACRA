@@ -1,0 +1,252 @@
+{
+  "release": "ACRA-review-20261117",
+  "steps": [
+    {
+      "script": "verify_evidence.py",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"passed_registered_local_checks\",\n  \"complete_metric_groups\": 300,\n  \"complete_participant_rows\": 6300,\n  \"recomputed_metrics_per_group\": 12,\n  \"printed_primary_accuracy_cells\": 192,\n  \"retained_multimetric_rows\": 8,\n  \"printed_deployment_ablation_cells\": 32,\n  \"combined_deployment_table_cells\": 32,\n  \"printed_resource_rows\": 8,\n  \"zero_calibration_ablation_rows\": 8,\n  \"k0_response_on_off_identical\": true,\n  \"source_selected_settings_rows\": 168,\n  \"learned_scalars_both_datasets\": 386,\n  \"source_training_rerun\": false,\n  \"scope\": \"All 300 frozen metric groups, primary printed cells and retained metrics, 32 deployment-ablation cells reaggregated from participant records, k0 response-on/off identity, six named mechanism contrasts, parameter/resource counts, support counts, and selected-settings inventory. This does not rerun training or establish completeness of all prose claims.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_update_space.py",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"passed_update_space_checks\",\n  \"new_training\": false,\n  \"portable_relative_inputs\": true,\n  \"cohorts\": {\n    \"thielen\": 30,\n    \"cv100\": 12\n  },\n  \"table_rows_verified\": 6,\n  \"table_regime_combinations_verified\": 12,\n  \"selected_contrasts_replayed\": 18,\n  \"selected_holm_family_size\": 18,\n  \"seed_handling\": \"three seeds averaged within participant\",\n  \"fixed_interval\": \"paired participant t; descriptive\",\n  \"selected_interval\": \"20000 paired percentile bootstraps; RNG182711, bootstrap before signs\",\n  \"sign_test\": \"exact 4096 signs for n12; 100000 draws plus-one rule for n30\",\n  \"scope\": \"Replay of existing fitted LOSO outcomes, not independent data confirmation.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "source_training_rerun": true,
+  "origin_hashes_verified": 126,
+  "exact_training_functions_verified": 4,
+  "deployment_groups": [
+    {
+      "dataset": "thielen",
+      "k": 0,
+      "seed": 71,
+      "max_score_error": 1.9073486328125e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 0,
+      "seed": 172,
+      "max_score_error": 1.9073486328125e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 0,
+      "seed": 273,
+      "max_score_error": 1.6689300537109375e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 1,
+      "seed": 71,
+      "max_score_error": 1.6689300537109375e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 1,
+      "seed": 172,
+      "max_score_error": 1.430511474609375e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 1,
+      "seed": 273,
+      "max_score_error": 1.9073486328125e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 2,
+      "seed": 71,
+      "max_score_error": 3.039836883544922e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 2,
+      "seed": 172,
+      "max_score_error": 2.682209014892578e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 2,
+      "seed": 273,
+      "max_score_error": 2.682209014892578e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 3,
+      "seed": 71,
+      "max_score_error": 2.0116567611694336e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 3,
+      "seed": 172,
+      "max_score_error": 1.9073486328125e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "thielen",
+      "k": 3,
+      "seed": 273,
+      "max_score_error": 2.115964889526367e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 0,
+      "seed": 71,
+      "max_score_error": 5.364418029785156e-07,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 0,
+      "seed": 172,
+      "max_score_error": 7.152557373046875e-07,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 0,
+      "seed": 273,
+      "max_score_error": 7.152557373046875e-07,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 1,
+      "seed": 71,
+      "max_score_error": 7.152557373046875e-07,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 1,
+      "seed": 172,
+      "max_score_error": 9.5367431640625e-07,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 1,
+      "seed": 273,
+      "max_score_error": 1.0132789611816406e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 2,
+      "seed": 71,
+      "max_score_error": 1.0728836059570312e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 2,
+      "seed": 172,
+      "max_score_error": 1.2516975402832031e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 2,
+      "seed": 273,
+      "max_score_error": 1.4603137969970703e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 3,
+      "seed": 71,
+      "max_score_error": 1.0728836059570312e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 3,
+      "seed": 172,
+      "max_score_error": 1.0728836059570312e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    },
+    {
+      "dataset": "cv100",
+      "k": 3,
+      "seed": 273,
+      "max_score_error": 1.1920928955078125e-06,
+      "predictions_equal": true,
+      "query_state_unchanged": true
+    }
+  ],
+  "training_entrypoint_imported": true,
+  "source_fit_engineering_parity": {
+    "dataset": "cv100",
+    "target_excluded": 1,
+    "source_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "seeds": [
+      71,
+      172,
+      273
+    ],
+    "steps_each": 160,
+    "max_errors": {
+      "71_h": 2.682209014892578e-07,
+      "71_logp": 2.9727816581726074e-06,
+      "71_logw": 1.7881393432617188e-07,
+      "172_h": 2.682209014892578e-07,
+      "172_logp": 2.466142177581787e-06,
+      "172_logw": 5.960464477539063e-08,
+      "273_h": 2.682209014892578e-07,
+      "273_logp": 3.814697265625e-06,
+      "273_logw": 5.960464477539063e-08
+    },
+    "scope": "One outer source fit, no inner search or new reported accuracy; original processed files supplied locally and not bundled."
+  },
+  "status": "passed",
+  "seconds": 11.93628215789795
+}

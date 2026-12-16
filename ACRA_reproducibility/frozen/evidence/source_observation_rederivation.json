@@ -1,0 +1,222 @@
+{
+  "status": "passed",
+  "outer_folds": 42,
+  "roles_checked": 252,
+  "seed_initializations_checked": 756,
+  "max_initializer_error": 7.851049304008484e-07,
+  "max_reference_statistic_error": 8.344650268554688e-07,
+  "max_source_EA_error": 3.019806626980426e-14,
+  "scope": "Source observation identities, own-source EA initialization, source-only pooled EA and first-three-block reference statistics reconstructed from hash-verified processed EEG; source gradients not rerun.",
+  "rows": [
+    {
+      "dataset": "thielen",
+      "target": 1,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 2,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 3,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 4,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 5,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 6,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 7,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 8,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 9,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 10,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 11,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 12,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 13,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 14,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 15,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 16,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 17,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 18,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 19,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 20,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 21,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 22,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 23,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 24,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 25,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 26,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 27,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 28,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 29,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "thielen",
+      "target": 30,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 1,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 2,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 3,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 4,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 5,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 6,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 7,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 8,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 9,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 10,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 11,
+      "six_roles_reconstructed": true
+    },
+    {
+      "dataset": "cv100",
+      "target": 12,
+      "six_roles_reconstructed": true
+    }
+  ]
+}

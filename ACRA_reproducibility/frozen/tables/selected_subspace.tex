@@ -1,0 +1,22 @@
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Source-selected regularization by update space. Accuracy (\%), mean $\pm$ participant SD; three seeds averaged within participant. These diagnostic scores use a diagonal metric and do not replace the primary decoder.}
+\label{tab:selectedspace}
+\setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Update space & $k=1$ & $k=2$ & $k=3$ \\
+\midrule
+\multicolumn{4}{c}{Thielen2021} \\
+Fixed response & $77.83\pm21.97$ & $79.22\pm21.41$ & $78.89\pm21.85$ \\
+Channel gains & $84.83\pm18.68$ & $86.56\pm17.31$ & $86.61\pm17.88$ \\
+Channel map & $91.39\pm15.02$ & $92.56\pm13.98$ & $92.56\pm14.89$ \\
+Full response & $92.00\pm16.52$ & $93.28\pm12.79$ & $94.28\pm11.90$ \\
+\midrule
+\multicolumn{4}{c}{CastillosCVEP100} \\
+Fixed response & $92.08\pm12.52$ & $92.50\pm12.60$ & $92.64\pm12.60$ \\
+Channel gains & $91.67\pm13.20$ & $92.92\pm11.92$ & $93.06\pm11.37$ \\
+Channel map & $95.56\pm7.12$ & $96.53\pm4.95$ & $97.64\pm3.92$ \\
+Full response & $93.75\pm9.56$ & $97.78\pm4.10$ & $99.58\pm1.44$ \\
+\bottomrule\end{tabular*}
+\end{table}

@@ -1,0 +1,14 @@
+{
+  "stage": "tnsre_completion_20261111",
+  "independent_population_confirmation": false,
+  "files": {
+    "run_neural.py": "3d600b8163334b75dbf48b2f7e207446572268b91c6bb9dbabe19915eb2f8860",
+    "PROTOCOL.md": "be6dd0b6b73258f035bea23e2176872e2ecadf00f687b12a108a32baaf8eaf3b"
+  },
+  "neural_seeds": [
+    71,
+    172,
+    273
+  ],
+  "frozen_before_training": true
+}

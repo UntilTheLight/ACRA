@@ -1,0 +1,54 @@
+{
+  "status": "passed_registered_local_checks",
+  "complete_metric_groups": 300,
+  "complete_participant_rows": 6300,
+  "recomputed_metrics_per_group": 12,
+  "printed_primary_accuracy_cells": 192,
+  "retained_multimetric_rows": 8,
+  "printed_deployment_ablation_cells": 32,
+  "combined_deployment_table_cells": 32,
+  "printed_resource_rows": 8,
+  "zero_calibration_ablation_rows": 8,
+  "k0_response_on_off_identical": true,
+  "source_selected_settings_rows": 168,
+  "mechanism_contrasts": [
+    {
+      "dataset": "thielen",
+      "k": 1,
+      "full_response_minus_channel": 4.0555555555555545
+    },
+    {
+      "dataset": "thielen",
+      "k": 2,
+      "full_response_minus_channel": 4.888888888888894
+    },
+    {
+      "dataset": "thielen",
+      "k": 3,
+      "full_response_minus_channel": 5.555555555555556
+    },
+    {
+      "dataset": "cv100",
+      "k": 1,
+      "full_response_minus_channel": -2.4999999999999987
+    },
+    {
+      "dataset": "cv100",
+      "k": 2,
+      "full_response_minus_channel": -4.736951571734001e-15
+    },
+    {
+      "dataset": "cv100",
+      "k": 3,
+      "full_response_minus_channel": 1.25
+    }
+  ],
+  "learned_scalars_both_datasets": 386,
+  "source_training_rerun": false,
+  "scope": "All 300 frozen metric groups, primary printed cells and retained metrics, 32 deployment-ablation cells reaggregated from participant records, k0 response-on/off identity, six named mechanism contrasts, parameter/resource counts, support counts, and selected-settings inventory. This does not rerun training or establish completeness of all prose claims.",
+  "files": {
+    "data\\participants.csv": "2763b5860fc99cf285cd9ed249803963ca51e4b2798a4f61c233f32a96ebd9f7",
+    "data\\summary.csv": "97c5d7e14cb99bfdd603490aa680b21af6cd12a510f49d504e825ae76b065285",
+    "main.tex": "eeb703ff007a42eaf33283782d3e56bd434fcae1293c18b9a5b46f21ee06aae9"
+  }
+}

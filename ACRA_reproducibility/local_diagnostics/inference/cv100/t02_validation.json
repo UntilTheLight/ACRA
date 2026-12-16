@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "dataset": "cv100",
+  "target": 2,
+  "checks": [
+    {
+      "k": 0,
+      "seed": 71,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 2.980232238769531e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 0,
+      "seed": 172,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 3.129243850708008e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 0,
+      "seed": 273,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 4.172325134277344e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 1,
+      "seed": 71,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 8.344650268554688e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 1,
+      "seed": 172,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 8.344650268554688e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 1,
+      "seed": 273,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 9.5367431640625e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 2,
+      "seed": 71,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.564621925354004e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 2,
+      "seed": 172,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.4975666999816895e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 2,
+      "seed": 273,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.3113021850585938e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 3,
+      "seed": 71,
+      "gpu_max_error": 1.1920928955078125e-07,
+      "cpu_max_error": 7.003545761108398e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 3,
+      "seed": 172,
+      "gpu_max_error": 1.1920928955078125e-07,
+      "cpu_max_error": 7.748603820800781e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 3,
+      "seed": 273,
+      "gpu_max_error": 2.384185791015625e-07,
+      "cpu_max_error": 8.419156074523926e-07,
+      "predictions_equal": true
+    }
+  ],
+  "score_groups": 12,
+  "predictions": 240,
+  "single_A": true,
+  "no_query_fit": true,
+  "cpu_gpu_verified": true,
+  "state_sha256": "a82089aad0b92d02f9e0fa42e0677dffa935614c4b0212dc19058cc644a8182d",
+  "input_sha256": "f5d1627ab7fbd2371fb215f1a86e9c51cd92f4ab5beb40d27e27d7774684a710",
+  "decoder_sha256": "53befaaecb6a9517c2296f6dfd5366daae1c3708919413dbd9d599a1891294ce",
+  "seconds": 3.365530490875244
+}

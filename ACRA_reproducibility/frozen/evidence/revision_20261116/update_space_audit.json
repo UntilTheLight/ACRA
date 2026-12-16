@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "new_training": false,
+  "complete_cohorts": {
+    "thielen": 30,
+    "cv100": 12
+  },
+  "rows": 12,
+  "selected_regularization_contrasts_replayed": 18,
+  "fixed_ci_method": "mean paired accuracy difference +/- t(.975,n-1)*sample SD(delta)/sqrt(n)",
+  "selected_ci_method": "frozen 20000 paired participant percentile bootstraps, default_rng(182711), followed by sign permutations; reproduced exact frozen contrast function",
+  "selected_p_method": "Holm across all 18 predeclared regularization contrasts, not just six displayed channel contrasts",
+  "fixed_p_method": "not reported; fixed intervals descriptive; no new significance test added",
+  "seed_handling": "existing records average three seeds within participant before cohort statistics",
+  "scope": "Both cohorts previously used in development. Fixed penalty diagnostic and independently source-selected penalties are different controls and do not replace the source-selected main table.",
+  "sources": {
+    "fixed_people": {
+      "path": "E:\\cvep_MAML\\tnsre_revision_20261115\\manuscript\\data\\original\\subspace_subjects.csv",
+      "sha256": "71bd41fddd6c7f33633c20f1ae91ba266843c6e54659c64d70a6d3a267807f96"
+    },
+    "fixed_contrasts": {
+      "path": "E:\\cvep_MAML\\tnsre_revision_20261115\\manuscript\\data\\original\\subspace_contrasts.csv",
+      "sha256": "15b88e124a279058c25227e603a192294ab3920a1b2c51fae267218a599f3306"
+    },
+    "selected_people": {
+      "path": "E:\\cvep_MAML\\tnsre_completion_20261111\\snapshot\\analysis\\subspace_subjects.csv",
+      "sha256": "73e7b04c82c906a07c834ae9e70516c9025ff9390bb5c5d73a74422dbf84ccc4"
+    },
+    "selected_contrasts": {
+      "path": "E:\\cvep_MAML\\tnsre_completion_20261111\\snapshot\\analysis\\subspace_contrasts.csv",
+      "sha256": "3ffe491e21e596b57cf34524a215670bbdf3620e0121437b2668d79693762012"
+    },
+    "contrast_source": {
+      "path": "E:\\cvep_MAML\\tnsre_completion_20261111\\analyze_completion.py",
+      "sha256": "5a4ee52bcde63c4df7aeed9cbe6894426a3b6accb695b56f508e7c22e6d81f39"
+    }
+  }
+}

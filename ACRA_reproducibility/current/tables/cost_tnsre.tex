@@ -1,0 +1,20 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Deployment resources of ACRA, seed 71. RTX 4090 timings are medians of participant medians and use preprocessed epochs.}
+\label{tab:cost}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+\textbf{Dataset} & $\boldsymbol{k}$ & \textbf{Learned scalars} & \textbf{Template (MB)} & \textbf{\shortstack{Calibration\\stimulus (s)}} & \textbf{\shortstack{Decoder\\preparation (ms)}} & \textbf{\shortstack{Query\\processing (ms)}} \\
+\midrule
+Thielen2021 & 0 & 386 & 1.3760 & 0.0 & 0.39 & 0.765 \\
+Thielen2021 & 1 & 386 & 1.3760 & 84.0 & 7.16 & 0.815 \\
+Thielen2021 & 2 & 386 & 1.3760 & 168.0 & 10.95 & 0.826 \\
+Thielen2021 & 3 & 386 & 1.3760 & 252.0 & 23.52 & 0.820 \\
+\midrule
+CastillosCVEP100 & 0 & 386 & 0.1408 & 0.0 & 0.42 & 0.801 \\
+CastillosCVEP100 & 1 & 386 & 0.1408 & 8.8 & 2.79 & 0.833 \\
+CastillosCVEP100 & 2 & 386 & 0.1408 & 17.6 & 2.54 & 0.784 \\
+CastillosCVEP100 & 3 & 386 & 0.1408 & 26.4 & 3.71 & 0.816 \\
+\bottomrule\end{tabular*}
+\end{table*}

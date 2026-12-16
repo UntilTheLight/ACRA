@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "dataset": "cv100",
+  "target": 10,
+  "checks": [
+    {
+      "k": 0,
+      "seed": 71,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 5.960464477539062e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 0,
+      "seed": 172,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 6.556510925292969e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 0,
+      "seed": 273,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 5.364418029785156e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 1,
+      "seed": 71,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.0728836059570312e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 1,
+      "seed": 172,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.1920928955078125e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 1,
+      "seed": 273,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.1920928955078125e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 2,
+      "seed": 71,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.1920928955078125e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 2,
+      "seed": 172,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.6689300537109375e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 2,
+      "seed": 273,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.087784767150879e-06,
+      "predictions_equal": true
+    },
+    {
+      "k": 3,
+      "seed": 71,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 8.344650268554688e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 3,
+      "seed": 172,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 9.5367431640625e-07,
+      "predictions_equal": true
+    },
+    {
+      "k": 3,
+      "seed": 273,
+      "gpu_max_error": 0.0,
+      "cpu_max_error": 1.1920928955078125e-06,
+      "predictions_equal": true
+    }
+  ],
+  "score_groups": 12,
+  "predictions": 240,
+  "single_A": true,
+  "no_query_fit": true,
+  "cpu_gpu_verified": true,
+  "state_sha256": "b13c37828a2a6977626832bbed4d9257b378edfbe9408b3d6fa85f1d85edd701",
+  "input_sha256": "05e3c2d74fd57ef48b818861f5a7c408d68c2920bf73a4ed782bd6f1f256a977",
+  "decoder_sha256": "53befaaecb6a9517c2296f6dfd5366daae1c3708919413dbd9d599a1891294ce",
+  "seconds": 2.7778382301330566
+}

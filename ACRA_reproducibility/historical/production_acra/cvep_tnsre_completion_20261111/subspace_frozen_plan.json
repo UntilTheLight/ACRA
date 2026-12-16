@@ -1,0 +1,9 @@
+{
+  "files": {
+    "run_subspace.py": "d73839bd2c1e6e92a67d313c500d15f84a0a4f858640a856833cc416afd1dea6",
+    "subspace_model.py": "db088e1dab99f6cc627c6d49c7371da615fe5f72b37edced207b7b45bc62d3d1",
+    "PROTOCOL.md": "be6dd0b6b73258f035bea23e2176872e2ecadf00f687b12a108a32baaf8eaf3b"
+  },
+  "independent_population_confirmation": false,
+  "frozen_before_outer": true
+}

@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Datasets and fixed evaluation roles. Calibration counts refer to labeled trials per class. All methods share the same processed inputs within each dataset.}
+\label{tab:protocol}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Item & Thielen2021 & CastillosCVEP100 (mseq100) \\
+\midrule
+Participants / targets & 30 / 20 & 12 / 4 \\
+Outer / inner evaluation & 30-fold LOSO / five held-source groups & 12-fold LOSO / five held-source groups \\
+Input duration / sample rate & 4.2 s / 512 Hz (2,150 samples) & 2.2 s / 500 Hz (1,100 samples) \\
+Filter & 1--60 Hz FIR, continuous-run zero phase & 1--60 Hz Butterworth SOS, trial-wise zero phase \\
+Channels & Fpz, T7, O1, POz, Oz, Iz, O2, T8 & O1, O2, Oz, Pz, P3, P4, P8, P7 \\
+Support / query / guard blocks & $1,\ldots,k$ / 5 / 4 & $1,\ldots,k$ / 11--15 / 10 \\
+Total labeled support, $k=0/1/2/3$ & 0 / 20 / 40 / 60 trials & 0 / 4 / 8 / 12 trials \\
+Support stimulus time, $k=0/1/2/3$ & 0 / 84 / 168 / 252 s & 0 / 8.8 / 17.6 / 26.4 s \\
+Query trials per participant & 20, unchanged across $k$ & 20, unchanged across $k$ \\
+EA / residual fitting & Sources at $k=0$; support at positive $k$ & Sources at $k=0$; support at positive $k$ \\
+\bottomrule\end{tabular*}
+\end{table*}
+

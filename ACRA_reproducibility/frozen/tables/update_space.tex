@@ -1,0 +1,20 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Response-update spaces under fixed and source-selected penalties. Accuracy is the participant mean (\%); $\Delta$ is full minus channel (percentage points), with paired 95\% intervals.}
+\label{tab:update_space}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Fixed penalty}} & \multicolumn{4}{c}{\textbf{Source-selected penalty}} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-9}
+\textbf{Dataset} & $\boldsymbol{k}$ & \textbf{Channel} & \textbf{Full} & $\boldsymbol{\Delta}$ \textbf{[95\% CI]} & \textbf{Channel} & \textbf{Full} & $\boldsymbol{\Delta}$ \textbf{[95\% CI]} & $\boldsymbol{p_{\rm Holm}}$ \\
+\midrule
+Thielen2021 & 1 & 88.50 & 92.56 & $+4.06$ [1.90, 6.21] & 91.39 & 92.00 & $+0.61$ [-0.89, 2.00] & 1.000 \\
+Thielen2021 & 2 & 89.17 & 94.06 & $+4.89$ [2.33, 7.45] & 92.56 & 93.28 & $+0.72$ [-0.39, 1.89] & 1.000 \\
+Thielen2021 & 3 & 88.72 & 94.28 & $+5.56$ [2.69, 8.43] & 92.56 & 94.28 & $+1.72$ [0.22, 3.39] & 0.579 \\
+\midrule
+CastillosCVEP100 & 1 & 97.50 & 95.00 & $-2.50$ [-6.91, 1.91] & 95.56 & 93.75 & $-1.81$ [-4.31, 0.42] & 1.000 \\
+CastillosCVEP100 & 2 & 97.78 & 97.78 & $+0.00$ [-1.97, 1.97] & 96.53 & 97.78 & $+1.25$ [-0.14, 3.19] & 1.000 \\
+CastillosCVEP100 & 3 & 98.33 & 99.58 & $+1.25$ [-0.72, 3.22] & 97.64 & 99.58 & $+1.94$ [0.42, 3.89] & 1.000 \\
+\bottomrule\end{tabular*}
+\end{table*}
