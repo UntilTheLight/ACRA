@@ -1,7 +1,0 @@
-# Original Linux Python 3.12.0 environment for server-side no-EA scripts.
-# Install PyTorch 2.6.0+cu124 separately using the official PyTorch CUDA 12.4 index.
-numpy==2.5.2
-pandas==3.0.5
-scipy==1.18.1
-scikit-learn==1.9.0
-threadpoolctl==3.6.0

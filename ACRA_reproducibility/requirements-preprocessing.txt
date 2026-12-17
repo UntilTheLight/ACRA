@@ -1,3 +1,0 @@
--r requirements.txt
-mne==1.12.1
-pymatreader==1.2.3
